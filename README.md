@@ -8,12 +8,12 @@
   - [x] (🔺property) id
   - [x] (🔺property) name
   - [x] (🔺property) availability
-  - [ ] (🟩OBJECT) laptop
-    - [ ] (🔺property) 2 custom properties
-  - [ ] (🟩OBJECT) projector
-    - [ ] (🔺property) 2 custom properties
-  - [ ] (🟩OBJECT) camera
-    - [ ] (🔺property) 2 custom properties
+  - [x] (🟩OBJECT) laptop
+    - [x] (🔺property) 2 custom properties
+  - [x] (🟩OBJECT) projector
+    - [x] (🔺property) 2 custom properties
+  - [x] (🟩OBJECT) camera
+    - [x] (🔺property) 2 custom properties
 ---
 - [ ] (🟩OBJECT) _abstract_ user
   - [ ] (🔺property) id
