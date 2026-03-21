@@ -22,10 +22,10 @@
   - [x] (🔺property) surname
   - [x] (🔺property) /type
   - [x] (🔺property) _abstract_ maxRentals
-  - [ ] (🟩OBJECT) student
-    - [ ] (🔺constraint) _static_ maxRentals = 2
-  - [ ] (🟩OBJECT) employee
-    - [ ] (🔺constraint) _static_ maxRentals = 5
+  - [x] (🟩OBJECT) student
+    - [x] (🔺constraint) _static_ maxRentals = 2
+  - [x] (🟩OBJECT) employee
+    - [x] (🔺constraint) _static_ maxRentals = 5
 ---
 - [ ] (🟩OBJECT) rental
   - [ ] (🔺property) rentingUserId
