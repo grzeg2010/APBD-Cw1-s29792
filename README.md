@@ -26,34 +26,36 @@
   - [ ] (🟩OBJECT) employee
     - [ ] (🔺constraint) _static_ maxRentals = 5
 ---
-- [ ] (🟩OBJECT) rental
-  - [ ] (🔺property) rentingUserId
-  - [ ] (🔺property) equipmentId
-  - [ ] (🔺property) rentingStartTime
-  - [ ] (🔺property) /calculated return time
-  - [ ] (🔺property) real return time
-  - [ ] (🔺property) /rentedFor
-  - [ ] (🔺property) /isReturnedOnTime
-  - [ ] (🔺property) basePrice
-  - [ ] (🔺property) [0..1]penalty
-  - [ ] (🔺description) if realReturnTime > calculatedReturnTime --> countPenalty
+- [ ] (🟩OBJECT) Rental
+  - [ ] (🔺property) RenterId
+  - [ ] (🔺property) EquipmentId
+  - [ ] (🔺property) StartTime
+  - [ ] (🔺property) /ExpectedReturnTime
+  - [ ] (🔺property) ActualReturnTime
+  - [ ] (🔺property) /RentalDuration
+  - [ ] (🔺property) /IsReturnedOnTime
+  - [ ] (🔺property) BasePrice
+  - [ ] (🔺property) [0..1]Penalty
+  - [ ] (🔺description) if ActualReturnTime > ExpectedReturnTime → countPenalty
 ---
-- [ ] (🟩OBJECT) service (program business logic)
--
+  - [x] (🟩Interface)IReportService
   - [ ] (🟩OBJECT)ReportService
     - [ ] (🔵method) listEquipment()
     - [ ] (🔵method) listAvailableEquipment()
     - [ ] (🔵method) listCurrentlyRentedEquipment()
     - [ ] (🔵method) listExpiredRentals()
     - [ ] (🔵method) generateReport()
-  - [ ] (🟩OBJECT)RentingService
+  - [x] (🟩Interface)IRentalService
+  - [ ] (🟩OBJECT)RentalService
     - [ ] (🔺description) Reguły naliczania kary i limity użytkowników mają być zapisane w kodzie w sposób czytelny i
       łatwy do zmiany.
     - [ ] (🔵method) rentEquipment()
       - [ ] (🔺constraint) if availability = false --> cannot rent
     - [ ] (🔵method) returnEquipment()
+  - [x] (🟩Interface) IEquipmentService
   - [ ] (🟩OBJECT) EquipmentService
-    - [ ] (🔵method) addEquipment()
-    - [ ] (🔵method) setUnavailable()
+    - [ ] (🔵method) AddEquipment()
+    - [ ] (🔵method) SetEquipmentUnavailable()
+  - [x] (🟩Interface) IUserService
   - [ ] (🟩OBJECT) UserService
     - [ ] (🔵method) addUser()
