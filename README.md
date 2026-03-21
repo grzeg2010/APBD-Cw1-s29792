@@ -9,13 +9,11 @@
 </style>
 
 ### Requirements:
-- [ ] (<o>OBJECT</o>) _abstract_ equipment
-  - [ ] (<pr>property</pr>) _static_ idGenerator
-  - [ ] (<pr>property</pr>) id
-  - [ ] (<pr>property</pr>) name
-  - [ ] (<pr>property</pr>) availability
-  - [?] (<pr>property</pr>) _static_ sharedProperties
-  - [ ] (<pr>constraint</pr>) if availability = false --> cannot rent
+- [x] (<o>OBJECT</o>) _abstract_ equipment
+  - [x] (<pr>property</pr>) _static_ idGenerator
+  - [x] (<pr>property</pr>) id
+  - [x] (<pr>property</pr>) name
+  - [x] (<pr>property</pr>) availability
   - [ ] (<o>OBJECT</o>) laptop
     - [ ] (<pr>property</pr>) 2 custom properties
   - [ ] (<o>OBJECT</o>) projector
@@ -58,6 +56,7 @@
     - [ ] (<pr>description</pr>) Reguły naliczania kary i limity użytkowników mają być zapisane w kodzie w sposób czytelny i
       łatwy do zmiany.
     - [ ] (<m>method</m>) rentEquipment()
+      - [ ] (<pr>constraint</pr>) if availability = false --> cannot rent
     - [ ] (<m>method</m>) returnEquipment()
   - [ ] (<o>OBJECT</o>) EquipmentService
     - [ ] (<m>method</m>) addEquipment()
