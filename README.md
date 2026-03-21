@@ -28,16 +28,16 @@
     - [x] (🔺constraint) _static_ maxRentals = 5
 ---
 - [ ] (🟩OBJECT) rental
-  - [ ] (🔺property) rentingUserId
-  - [ ] (🔺property) equipmentId
-  - [ ] (🔺property) rentingStartTime
-  - [ ] (🔺property) /calculated return time
-  - [ ] (🔺property) real return time
-  - [ ] (🔺property) /rentedFor
-  - [ ] (🔺property) /isReturnedOnTime
-  - [ ] (🔺property) basePrice
-  - [ ] (🔺property) [0..1]penalty
-  - [ ] (🔺description) if realReturnTime > calculatedReturnTime --> countPenalty
+  - [x] (🔺property) Renter
+  - [x] (🔺property) Equipment
+  - [x] (🔺property) StartTime
+  - [x] (🔺property) /ExpectedReturnTime
+  - [x] (🔺property) ActualReturnTime
+  - [x] (🔺property) /RentalDuration
+  - [x] (🔺property) /IsReturnedOnTime
+  - [x] (🔺property) BasePrice
+  - [ ] (🔺property) [0..1]Penalty
+  - [ ] (🔺description) if ActualReturnTime > ExpectedReturnTime → countPenalty
 ---
 - [ ] (🟩OBJECT) service (program business logic)
 -
