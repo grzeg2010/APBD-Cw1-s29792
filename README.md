@@ -4,7 +4,7 @@
 
 ### Requirements:
 - [x] (🟩OBJECT) _abstract_ equipment
-  - [x] (🔺property) _static_ idGenerator
+  - [x] (🔺property) _static_ _idGenerator
   - [x] (🔺property) id
   - [x] (🔺property) name
   - [x] (🔺property) availability
@@ -15,12 +15,13 @@
   - [x] (🟩OBJECT) camera
     - [x] (🔺property) 2 custom properties
 ---
-- [ ] (🟩OBJECT) _abstract_ user
-  - [ ] (🔺property) id
-  - [ ] (🔺property) name
-  - [ ] (🔺property) surname
-  - [ ] (🔺property) /type
-  - [ ] (🔺constraint) if currentRentals >= maxRentals --> cannot rent
+- [x] (🟩OBJECT) _abstract_ user
+  - [x] (🔺property) static _idGenerator
+  - [x] (🔺property) id
+  - [x] (🔺property) name
+  - [x] (🔺property) surname
+  - [x] (🔺property) /type
+  - [x] (🔺property) _abstract_ maxRentals
   - [ ] (🟩OBJECT) student
     - [ ] (🔺constraint) _static_ maxRentals = 2
   - [ ] (🟩OBJECT) employee
@@ -50,6 +51,7 @@
     - [ ] (🔺description) Reguły naliczania kary i limity użytkowników mają być zapisane w kodzie w sposób czytelny i
       łatwy do zmiany.
     - [ ] (🔵method) rentEquipment()
+      - [ ] (🔺constraint) if currentRentals >= maxRentals --> cannot rent
       - [ ] (🔺constraint) if availability = false --> cannot rent
     - [ ] (🔵method) returnEquipment()
   - [ ] (🟩OBJECT) EquipmentService
