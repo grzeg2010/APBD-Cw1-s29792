@@ -36,6 +36,6 @@ public class Rental(User renter, Equipment rentedItem, int allowedDays)
 
     public override string ToString()
     {
-        return $"RENTAL:[{Renter}: {RentedItem}]";
+        return $"RENTAL:[\n\t{Renter}:\n\t{RentedItem}\n\trented for {RentalDuration}\n\tprice: {BasePrice + Penalty}\n]";
     }
 }

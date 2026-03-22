@@ -63,19 +63,19 @@ public class ReportService(IEquipmentService equipmentService, IRentalService re
             report.Append($"{equipment}\n");
         }
         
-        report.Append("Expired rentals:\n");
+        report.Append("=====\nExpired rentals:\n");
         foreach (var rental in ListExpiredRentals())
         {
             report.Append($"{rental}\n");
         }
         
-        report.Append("Current rentals:\n");
+        report.Append("=====\nCurrent rentals:\n");
         foreach (var user in userService.ListUsers())
         {
             report.Append($"{user} wypożycza:\n");
             foreach (var equipment in ShowCurrentlyRentedEquipment(user.Id))
             {
-                report.Append($"{equipment}\n");
+                report.Append($"\t{equipment}\n");
             }
         }
 

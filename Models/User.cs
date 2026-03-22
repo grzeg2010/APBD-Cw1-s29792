@@ -12,6 +12,6 @@ public abstract class User(string name, string surname)
 
     public override string ToString()
     {
-        return $"{Name} {Surname} (id: {Id})";
+        return $"{this.GetType().Name} {Name} {Surname} (id: {Id})";
     }
 }
