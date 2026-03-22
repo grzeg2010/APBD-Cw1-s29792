@@ -27,7 +27,7 @@
   - [x] (🟩OBJECT) employee
     - [x] (🔺constraint) _static_ maxRentals = 5
 ---
-- [x] (🟩OBJECT) rental
+- [x] (🟩OBJECT) Rental
   - [x] (🔺property) Renter
   - [x] (🔺property) Equipment
   - [x] (🔺property) StartTime
@@ -38,24 +38,26 @@
   - [x] (🔺property) BasePrice
   - [x] (🔺property) [0..1]Penalty
 ---
-- [ ] (🟩OBJECT) service (program business logic)
--
+  - [x] (🟩Interface)IReportService
   - [ ] (🟩OBJECT)ReportService
     - [ ] (🔵method) listEquipment()
     - [ ] (🔵method) listAvailableEquipment()
     - [ ] (🔵method) listCurrentlyRentedEquipment()
     - [ ] (🔵method) listExpiredRentals()
     - [ ] (🔵method) generateReport()
-  - [ ] (🟩OBJECT)RentingService
+  - [x] (🟩Interface)IRentalService
+  - [ ] (🟩OBJECT)RentalService
     - [ ] (🔺description) Reguły naliczania kary i limity użytkowników mają być zapisane w kodzie w sposób czytelny i
-      łatwy do zmiany.
-    - [ ] (🔵method) rentEquipment()
-      - [ ] (🔺constraint) if currentRentals >= maxRentals --> cannot rent
-      - [ ] (🔺constraint) if availability = false --> cannot rent
-    - [ ] (🔵method) returnEquipment()
-      - [ ] (🔺description) if ActualReturnTime > ExpectedReturnTime → countPenalty
-  - [ ] (🟩OBJECT) EquipmentService
-    - [ ] (🔵method) addEquipment()
-    - [ ] (🔵method) setUnavailable()
-  - [ ] (🟩OBJECT) UserService
-    - [ ] (🔵method) addUser()
+      łatwy do zmiany. TODO
+    - [x] (🔵method) rentEquipment()
+      - [x] (🔺constraint) if currentRentals >= maxRentals --> cannot rent
+      - [x] (🔺constraint) if availability = false --> cannot rent
+    - [x] (🔵method) returnEquipment()
+      - [x] (🔺description) if ActualReturnTime > ExpectedReturnTime → countPenalty
+  - [x] (🟩Interface) IEquipmentService
+  - [x] (🟩OBJECT) EquipmentService
+    - [x] (🔵method) AddEquipment()
+    - [x] (🔵method) SetEquipmentUnavailable()
+  - [x] (🟩Interface) IUserService
+  - [x] (🟩OBJECT) UserService
+    - [x] (🔵method) addUser()
