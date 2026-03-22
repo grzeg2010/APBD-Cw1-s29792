@@ -14,11 +14,6 @@ public class ReportService : IReportService
         throw new NotImplementedException();
     }
 
-    public List<Equipment> ListCurrentlyRentedEquipment()
-    {
-        throw new NotImplementedException();
-    }
-
     public List<Rental> ListExpiredRentals()
     {
         throw new NotImplementedException();
