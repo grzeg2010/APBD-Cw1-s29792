@@ -14,7 +14,7 @@ public class RentalService(IUserService userService, IEquipmentService equipment
                _rentals.Count(r => r.Renter.Id == userId && r.ActualReturnTime == null);
     }
     
-    public void RentEquipment(int userId, int equipmentId)
+    public void RentEquipment(int userId, int equipmentId, int rentingDays)
     {
         // check if user hasn't reached max rentals limit
         if (!CanUserRent(userId))
@@ -30,7 +30,7 @@ public class RentalService(IUserService userService, IEquipmentService equipment
         _rentals.Add(new Rental(
             userService.GetUserById(userId),
             equipmentService.GetEquipmentById(equipmentId),
-            60)
+            rentingDays)
         );
         
     }
@@ -46,6 +46,34 @@ public class RentalService(IUserService userService, IEquipmentService equipment
         }
 
         rental.SetActualReturnTime();
+        if (rental.IsReturnedOnTime.HasValue)
+        {
+            if (!rental.IsReturnedOnTime.Value)
+            {
+                rental.Penalty = CalculatePenalty(rental);
+            }
+        }
+        equipmentService.GetEquipmentById(equipmentId).SetAvailable();
+    }
+
+    public double CalculatePenalty(Rental rental)
+    {
+        TimeSpan? overdueTime = rental.ActualReturnTime - rental.ExpectedReturnTime;
+        if (overdueTime.HasValue)
+        {
+            double overdueDays = overdueTime.Value.TotalDays;
+            return overdueDays * 2;
+        }
+        else
+        {
+            throw new WrongTimeException();
+        }
+    }
+
+    public Rental GetRental(int userId, int equipmentId)
+    {
+        return _rentals.Find(r => r.Renter.Id == userId 
+                                  && r.RentedItem.Id == equipmentId);
     }
 
     public List<Equipment> ShowCurrentlyRentedEquipment(int userId)
