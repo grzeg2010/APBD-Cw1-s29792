@@ -13,6 +13,6 @@ public abstract class Equipment(string name, bool availability)
 
     public override string ToString()
     {
-        return Name + " is available: " + availability + " (id: " + Id + ")";
+        return Name + " is available: " + Availability + " (id: " + Id + ")";
     }
 }

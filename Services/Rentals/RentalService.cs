@@ -53,10 +53,10 @@ public class RentalService(IUserService userService, IEquipmentService equipment
                 rental.Penalty = CalculatePenalty(rental);
             }
         }
-        equipmentService.GetEquipmentById(equipmentId).SetAvailable();
+        rental.RentedItem.SetAvailable();
     }
 
-    public double CalculatePenalty(Rental rental)
+    private static double CalculatePenalty(Rental rental)
     {
         TimeSpan? overdueTime = rental.ActualReturnTime - rental.ExpectedReturnTime;
         if (overdueTime.HasValue)
@@ -72,8 +72,10 @@ public class RentalService(IUserService userService, IEquipmentService equipment
 
     public Rental GetRental(int userId, int equipmentId)
     {
-        return _rentals.Find(r => r.Renter.Id == userId 
-                                  && r.RentedItem.Id == equipmentId);
+        var rental = _rentals.Find(r => r.Renter.Id == userId 
+                                           && r.RentedItem.Id == equipmentId) 
+                         ?? throw new NoRentalException(userId, equipmentId);
+        return rental;
     }
 
     public List<Rental> ListRentals()

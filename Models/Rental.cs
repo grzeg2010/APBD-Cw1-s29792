@@ -1,3 +1,5 @@
+using APBD_Cw1_s29792.Exceptions;
+
 namespace APBD_Cw1_s29792.Models;
 
 // i've been thinking about adding unique numeric id for rental. but i think Renter + RentedItem + StartTime
@@ -25,7 +27,7 @@ public class Rental(User renter, Equipment rentedItem, int allowedDays)
     {
         if (ActualReturnTime != null)
         {
-            // TODO throw exception for trying to return item twice
+            throw new AlreadyReturnedException(this);
         }
 
         ActualReturnTime = DateTime.Now;
