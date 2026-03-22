@@ -4,5 +4,5 @@ public class Laptop(string name, double screenSize, int ramAmount, bool availabi
     : Equipment(name, availability)
 {
     public double ScreenSize { get; } = screenSize;
-    public double RamAmount { get; } = ramAmount;
+    public int RamAmount { get; } = ramAmount;
 }

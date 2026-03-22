@@ -9,4 +9,9 @@ public abstract class User(string name, string surname)
     public string Surname { get; } = surname;
     public string Type => GetType().Name;
     public abstract int MaxRentals { get; }
+
+    public override string ToString()
+    {
+        return $"{Name} {Surname} (id: {Id})";
+    }
 }
