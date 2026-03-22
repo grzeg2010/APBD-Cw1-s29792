@@ -67,8 +67,8 @@ namespace APBD_Cw1_s29792
             }
 
             // On-time return
-            rentalService.ReturnEquipment(2, 1);
-            Console.WriteLine($"Damian zwrócił Laptop. On time: {rentalService.GetRental(2, 1).IsReturnedOnTime}");
+            rentalService.ReturnEquipment(2, 3);
+            Console.WriteLine($"Damian zwrócił sprzęt. On time: {rentalService.GetRental(2, 3).IsReturnedOnTime}");
 
             // Late return with penalty
             // Employee Zbigniew (id=1) rents Camera (id=3) with yesterday return time

@@ -27,13 +27,16 @@ public class RentalService(IUserService userService, IEquipmentService equipment
         {
             throw new EquipmentNotAvailableException(equipmentId);
         }
+
+        Equipment rentedEquipment = equipmentService.GetEquipmentById(equipmentId);
         
         _rentals.Add(new Rental(
             userService.GetUserById(userId),
-            equipmentService.GetEquipmentById(equipmentId),
+            rentedEquipment,
             rentingDays)
         );
         
+        rentedEquipment.SetUnavailable();
     }
 
     public void ReturnEquipment(int userId, int equipmentId)
