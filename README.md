@@ -39,12 +39,11 @@
   - [x] (🔺property) [0..1]Penalty
 ---
   - [x] (🟩Interface)IReportService
-  - [ ] (🟩OBJECT)ReportService
-    - [ ] (🔵method) listEquipment()
-    - [ ] (🔵method) listAvailableEquipment()
-    - [ ] (🔵method) listCurrentlyRentedEquipment()
-    - [ ] (🔵method) listExpiredRentals()
-    - [ ] (🔵method) generateReport()
+  - [x] (🟩OBJECT)ReportService
+    - [x] (🔵method) listAvailableEquipment()
+    - [x] (🔵method) listCurrentlyRentedEquipment()
+    - [x] (🔵method) listExpiredRentals()
+    - [x] (🔵method) generateReport()
   - [x] (🟩Interface)IRentalService
   - [ ] (🟩OBJECT)RentalService
     - [ ] (🔺description) Reguły naliczania kary i limity użytkowników mają być zapisane w kodzie w sposób czytelny i
@@ -58,6 +57,7 @@
   - [x] (🟩OBJECT) EquipmentService
     - [x] (🔵method) AddEquipment()
     - [x] (🔵method) SetEquipmentUnavailable()
+    - [x] (🔵method) listEquipment()
   - [x] (🟩Interface) IUserService
   - [x] (🟩OBJECT) UserService
     - [x] (🔵method) addUser()

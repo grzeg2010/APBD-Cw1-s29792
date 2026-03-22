@@ -30,4 +30,9 @@ public class Rental(User renter, Equipment rentedItem, int allowedDays)
 
         ActualReturnTime = DateTime.Now;
     }
+
+    public override string ToString()
+    {
+        return $"RENTAL:[{Renter}: {RentedItem}]";
+    }
 }

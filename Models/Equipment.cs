@@ -10,4 +10,9 @@ public abstract class Equipment(string name, bool availability)
 
     public void SetUnavailable() => Availability = false; // i don't want setter to be publicaly available
     public void SetAvailable() => Availability = true;
+
+    public override string ToString()
+    {
+        return Name + " is available: " + availability + " (id: " + Id + ")";
+    }
 }
