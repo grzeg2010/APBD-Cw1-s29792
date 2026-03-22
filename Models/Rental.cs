@@ -9,7 +9,7 @@ public class Rental(User renter, Equipment rentedItem, int allowedDays)
     public DateTime StartTime { get; } = DateTime.Now;
     public DateTime ExpectedReturnTime { get; } = DateTime.Now.AddDays(allowedDays);
     public double BasePrice { get; } = allowedDays * 1.5; // TODO make changeable
-    public double? Penalty { get; private set; } = null;
+    public double? Penalty { get; set; } = null;
 
     public DateTime? ActualReturnTime { get; private set; } = null;
     
