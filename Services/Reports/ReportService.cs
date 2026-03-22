@@ -42,13 +42,11 @@ public class ReportService(IEquipmentService equipmentService, IRentalService re
 
         foreach (var rental in rentalService.ListRentals())
         {
-            int equipmentId = rental.RentedItem.Id;
-            
             if (rental.Renter.Id == userId
-                && !equipmentService.GetEquipmentById(equipmentId).Availability
+                && !rental.RentedItem.Availability
                 && rental.ActualReturnTime == null)
             {
-                userEquipments.Add(equipmentService.GetEquipmentById(equipmentId));
+                userEquipments.Add(rental.RentedItem);
             }
         }
         
