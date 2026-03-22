@@ -11,11 +11,17 @@ namespace APBD_Cw1_s29792
         public static void Main()
         {
             IEquipmentService equipmentService = new EquipmentService();
+            IUserService userService = new UserService();
             
             equipmentService.AddEquipment(new Laptop("Dell Optiplex", 13.3, 16));
             equipmentService.AddEquipment(new Projector("Benq", 120, 800));
             equipmentService.AddEquipment(new Camera("Blackmagic Pocket", "4K", 512));
-
+            
+            userService.AddUser(new Employee("Zbigniew", "Pawlak"));
+            userService.AddUser(new Student("Damian", "Obierak"));
+            userService.AddUser(new Student("Aleksander", "Sprzętowski"));
+            
+            // EQUIPMENT SERVICE DEMO
             // Trying to access equipment that doesn't exist
             try
             {

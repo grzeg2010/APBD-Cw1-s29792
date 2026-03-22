@@ -1,9 +1,13 @@
+using APBD_Cw1_s29792.Models;
+
 namespace APBD_Cw1_s29792.Services;
 
 public class UserService : IUserService
 {
-    public void AddUser()
+    private readonly List<User> _users = [];
+    
+    public void AddUser(User newUser)
     {
-        throw new NotImplementedException();
+        _users.Add(newUser);
     }
 }

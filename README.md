@@ -22,6 +22,7 @@
   - [x] (🔺property) surname
   - [x] (🔺property) /type
   - [x] (🔺property) _abstract_ maxRentals
+  - [ ] (🔺property) ActiveRentals[Rental]
   - [x] (🟩OBJECT) student
     - [x] (🔺constraint) _static_ maxRentals = 2
   - [x] (🟩OBJECT) employee
@@ -55,9 +56,9 @@
     - [ ] (🔵method) returnEquipment()
       - [ ] (🔺description) if ActualReturnTime > ExpectedReturnTime → countPenalty
   - [x] (🟩Interface) IEquipmentService
-  - [ ] (🟩OBJECT) EquipmentService
-    - [ ] (🔵method) AddEquipment()
-    - [ ] (🔵method) SetEquipmentUnavailable()
+  - [x] (🟩OBJECT) EquipmentService
+    - [x] (🔵method) AddEquipment()
+    - [x] (🔵method) SetEquipmentUnavailable()
   - [x] (🟩Interface) IUserService
-  - [ ] (🟩OBJECT) UserService
-    - [ ] (🔵method) addUser()
+  - [x] (🟩OBJECT) UserService
+    - [x] (🔵method) addUser()
