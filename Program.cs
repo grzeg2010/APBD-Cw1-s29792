@@ -84,6 +84,18 @@ namespace APBD_Cw1_s29792
             rentalService.ReturnEquipment(2, 3);
             Console.WriteLine($"User 2 returned equipment. On time: {rentalService.GetRental(2, 3).IsReturnedOnTime}");
 
+            // Returning already returned equipment                                                                                                                     
+            try                                                                                                                                                         
+            {                                                                                                                                                           
+                Console.WriteLine("Returning already returned equipment");                                                                                              
+                rentalService.ReturnEquipment(2, 3);                                                                                                                    
+            }                                                                                                                                                           
+            catch (AlreadyReturnedException e)                                                                                                                          
+            {                                                                                                                                                           
+                Console.WriteLine(e.Message);                                                                                                                           
+            }                                                                                                                                                           
+            Console.WriteLine("----------------------");       
+            
             // Late return with penalty
             rentalService.RentEquipment(1, 3, -1);
             rentalService.ReturnEquipment(1, 3);

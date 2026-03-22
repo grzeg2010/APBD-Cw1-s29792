@@ -49,7 +49,7 @@ public class RentalService(IUserService userService, IEquipmentService equipment
             throw new NoRentalException(userId, equipmentId);
         }
 
-        if (rental.ActualReturnTime != null) return;
+        if (rental.ActualReturnTime != null) throw new AlreadyReturnedException(rental);
         
         rental.SetActualReturnTime();
         if (rental.IsReturnedOnTime.HasValue)
