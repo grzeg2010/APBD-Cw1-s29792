@@ -27,7 +27,7 @@
   - [x] (🟩OBJECT) employee
     - [x] (🔺constraint) _static_ maxRentals = 5
 ---
-- [ ] (🟩OBJECT) rental
+- [x] (🟩OBJECT) rental
   - [x] (🔺property) Renter
   - [x] (🔺property) Equipment
   - [x] (🔺property) StartTime
@@ -36,8 +36,7 @@
   - [x] (🔺property) /RentalDuration
   - [x] (🔺property) /IsReturnedOnTime
   - [x] (🔺property) BasePrice
-  - [ ] (🔺property) [0..1]Penalty
-  - [ ] (🔺description) if ActualReturnTime > ExpectedReturnTime → countPenalty
+  - [x] (🔺property) [0..1]Penalty
 ---
 - [ ] (🟩OBJECT) service (program business logic)
 -
@@ -54,6 +53,7 @@
       - [ ] (🔺constraint) if currentRentals >= maxRentals --> cannot rent
       - [ ] (🔺constraint) if availability = false --> cannot rent
     - [ ] (🔵method) returnEquipment()
+      - [ ] (🔺description) if ActualReturnTime > ExpectedReturnTime → countPenalty
   - [ ] (🟩OBJECT) EquipmentService
     - [ ] (🔵method) addEquipment()
     - [ ] (🔵method) setUnavailable()
