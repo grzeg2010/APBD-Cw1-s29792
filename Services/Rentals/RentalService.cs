@@ -1,3 +1,4 @@
+using APBD_Cw1_s29792.Enums;
 using APBD_Cw1_s29792.Exceptions;
 using APBD_Cw1_s29792.Models;
 
@@ -62,7 +63,7 @@ public class RentalService(IUserService userService, IEquipmentService equipment
         if (overdueTime.HasValue)
         {
             double overdueDays = overdueTime.Value.TotalDays;
-            return overdueDays * 2;
+            return overdueDays * (int)Pricing.Penalty;
         }
         else
         {

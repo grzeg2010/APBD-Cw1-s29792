@@ -1,3 +1,4 @@
+using APBD_Cw1_s29792.Enums;
 using APBD_Cw1_s29792.Exceptions;
 
 namespace APBD_Cw1_s29792.Models;
@@ -10,7 +11,7 @@ public class Rental(User renter, Equipment rentedItem, int allowedDays)
     public Equipment RentedItem { get; } = rentedItem;
     public DateTime StartTime { get; } = DateTime.Now;
     public DateTime ExpectedReturnTime { get; } = DateTime.Now.AddDays(allowedDays);
-    public double BasePrice { get; } = allowedDays * 1.5; // TODO make changeable
+    public double BasePrice { get; } = allowedDays * (int)Pricing.Base;
     public double? Penalty { get; set; } = null;
 
     public DateTime? ActualReturnTime { get; private set; } = null;

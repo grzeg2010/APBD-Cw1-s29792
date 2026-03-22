@@ -1,3 +1,4 @@
+using System.Text;
 using APBD_Cw1_s29792.Models;
 
 namespace APBD_Cw1_s29792.Services;
@@ -54,28 +55,32 @@ public class ReportService(IEquipmentService equipmentService, IRentalService re
         return userEquipments;
     }
 
-    public void GenerateReport()
+    public string GenerateReport()
     {
-        Console.WriteLine("Available equipment: ");
+        StringBuilder report = new StringBuilder();
+        
+        report.Append("Available equipment:\n");
         foreach (var equipment in ListAvailableEquipment())
         {
-            Console.WriteLine(equipment);
+            report.Append($"{equipment}\n");
         }
         
-        Console.WriteLine("Expired rentals: ");
+        report.Append("Expired rentals:\n");
         foreach (var rental in ListExpiredRentals())
         {
-            Console.WriteLine(rental);
+            report.Append($"{rental}\n");
         }
         
-        Console.WriteLine("Current rentals");
+        report.Append("Current rentals:\n");
         foreach (var user in userService.ListUsers())
         {
-            Console.WriteLine(user + " wypożycza: ");
+            report.Append($"{user} wypożycza:\n");
             foreach (var equipment in ShowCurrentlyRentedEquipment(user.Id))
             {
-                Console.WriteLine(equipment);
+                report.Append($"{equipment}\n");
             }
         }
+
+        return report.ToString();
     }
 }

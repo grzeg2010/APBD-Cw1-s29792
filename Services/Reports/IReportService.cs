@@ -7,5 +7,5 @@ public interface IReportService
     public List<Equipment> ListAvailableEquipment();
     public List<Rental> ListExpiredRentals();
     public List<Equipment> ShowCurrentlyRentedEquipment(int userId);
-    public void GenerateReport();
+    public string GenerateReport();
 }
