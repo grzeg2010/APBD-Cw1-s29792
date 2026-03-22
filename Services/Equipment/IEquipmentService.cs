@@ -7,4 +7,5 @@ public interface IEquipmentService
     public void AddEquipment(Equipment newEquipment);
     public Equipment GetEquipmentById(int equipmentId);
     public void SetEquipmentUnavailable(int equipmentId);
+    public List<Equipment> ListEquipment();
 }

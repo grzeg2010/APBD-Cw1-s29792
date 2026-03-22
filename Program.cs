@@ -13,6 +13,7 @@ namespace APBD_Cw1_s29792
             IEquipmentService equipmentService = new EquipmentService();
             IUserService userService = new UserService();
             IRentalService rentalService = new RentalService(userService, equipmentService);
+            IReportService reportService = new ReportService(equipmentService, rentalService, userService);
 
             equipmentService.AddEquipment(new Laptop("Dell Optiplex", 13.3, 16));
             equipmentService.AddEquipment(new Projector("Benq", 120, 800));
@@ -74,6 +75,8 @@ namespace APBD_Cw1_s29792
             rentalService.RentEquipment(1, 3, -1);
             rentalService.ReturnEquipment(1, 3);
             Console.WriteLine($"Zbigniew returned Camera late. Penalty: {rentalService.GetRental(1, 3).Penalty}");
+            
+            reportService.GenerateReport();
         }
     }
 }

@@ -22,7 +22,6 @@
   - [x] (🔺property) surname
   - [x] (🔺property) /type
   - [x] (🔺property) _abstract_ maxRentals
-  - [ ] (🔺property) ActiveRentals[Rental]
   - [x] (🟩OBJECT) student
     - [x] (🔺constraint) _static_ maxRentals = 2
   - [x] (🟩OBJECT) employee
@@ -49,12 +48,12 @@
   - [x] (🟩Interface)IRentalService
   - [ ] (🟩OBJECT)RentalService
     - [ ] (🔺description) Reguły naliczania kary i limity użytkowników mają być zapisane w kodzie w sposób czytelny i
-      łatwy do zmiany.
-    - [ ] (🔵method) rentEquipment()
-      - [ ] (🔺constraint) if currentRentals >= maxRentals --> cannot rent
-      - [ ] (🔺constraint) if availability = false --> cannot rent
-    - [ ] (🔵method) returnEquipment()
-      - [ ] (🔺description) if ActualReturnTime > ExpectedReturnTime → countPenalty
+      łatwy do zmiany. TODO
+    - [x] (🔵method) rentEquipment()
+      - [x] (🔺constraint) if currentRentals >= maxRentals --> cannot rent
+      - [x] (🔺constraint) if availability = false --> cannot rent
+    - [x] (🔵method) returnEquipment()
+      - [x] (🔺description) if ActualReturnTime > ExpectedReturnTime → countPenalty
   - [x] (🟩Interface) IEquipmentService
   - [x] (🟩OBJECT) EquipmentService
     - [x] (🔵method) AddEquipment()

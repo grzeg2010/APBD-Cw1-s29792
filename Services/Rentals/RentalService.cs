@@ -76,8 +76,8 @@ public class RentalService(IUserService userService, IEquipmentService equipment
                                   && r.RentedItem.Id == equipmentId);
     }
 
-    public List<Equipment> ShowCurrentlyRentedEquipment(int userId)
+    public List<Rental> ListRentals()
     {
-        throw new NotImplementedException();
+        return [.._rentals];
     }
 }

@@ -17,4 +17,9 @@ public class UserService : IUserService
         return _users.FirstOrDefault(user => user.Id == userId)
                ?? throw new UserNotFoundException(userId);
     }
+
+    public List<User> ListUsers()
+    {
+        return [.._users];
+    }
 }

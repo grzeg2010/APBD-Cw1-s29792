@@ -6,4 +6,5 @@ public interface IUserService
 {
     public void AddUser(User newUser);
     public User GetUserById(int userId);
+    public List<User> ListUsers();
 }

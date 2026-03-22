@@ -22,4 +22,9 @@ public class EquipmentService : IEquipmentService
     {
         GetEquipmentById(equipmentId).SetUnavailable();
     }
+
+    public List<Equipment> ListEquipment()
+    {
+        return [.._equipments]; // return copy of _equipmets for safety
+    }
 }
