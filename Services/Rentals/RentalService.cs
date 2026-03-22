@@ -49,6 +49,8 @@ public class RentalService(IUserService userService, IEquipmentService equipment
             throw new NoRentalException(userId, equipmentId);
         }
 
+        if (rental.ActualReturnTime != null) return;
+        
         rental.SetActualReturnTime();
         if (rental.IsReturnedOnTime.HasValue)
         {
@@ -57,6 +59,7 @@ public class RentalService(IUserService userService, IEquipmentService equipment
                 rental.Penalty = CalculatePenalty(rental);
             }
         }
+
         rental.RentedItem.SetAvailable();
     }
 
