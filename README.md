@@ -7,9 +7,14 @@ Wymagania:
 - [Dotnet 9.0](https://dotnet.microsoft.com/en-us/download/dotnet/9.0) - wybierz **SDK** (tabelki po lewej stronie
 (lub na górze w przypadku ekranu telefonu)) odpowiednie dla swojego systemu operacyjnego
 
-Będąc w lokalizacji tego pliku README.md uruchom w terminalu następujące polecenie
+Pobierz to repozytorium
 ```shell
-    dotnet run APBD-Cw1-s29792.csproj 
+git clone https://github.com/grzeg2010/APBD-Cw1-s29792.git
+```
+Następnie, będąc w lokalizacji tego pliku README.md uruchom w terminalu następujące polecenie
+```shell
+cd APBD-Cw1-s29792
+dotnet run APBD-Cw1-s29792.csproj 
 ```
 
 ## Uzasadnienie decyzji projektowych
