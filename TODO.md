@@ -1,0 +1,59 @@
+### Requirements:
+- [x] (🟩OBJECT) _abstract_ equipment
+    - [x] (🔺property) _static_ _idGenerator
+    - [x] (🔺property) id
+    - [x] (🔺property) name
+    - [x] (🔺property) availability
+    - [x] (🟩OBJECT) laptop
+        - [x] (🔺property) 2 custom properties
+    - [x] (🟩OBJECT) projector
+        - [x] (🔺property) 2 custom properties
+    - [x] (🟩OBJECT) camera
+        - [x] (🔺property) 2 custom properties
+---
+- [x] (🟩OBJECT) _abstract_ user
+    - [x] (🔺property) static _idGenerator
+    - [x] (🔺property) id
+    - [x] (🔺property) name
+    - [x] (🔺property) surname
+    - [x] (🔺property) /type
+    - [x] (🔺property) _abstract_ maxRentals
+    - [x] (🟩OBJECT) student
+        - [x] (🔺constraint) _static_ maxRentals = 2
+    - [x] (🟩OBJECT) employee
+        - [x] (🔺constraint) _static_ maxRentals = 5
+---
+- [x] (🟩OBJECT) Rental
+    - [x] (🔺property) Renter
+    - [x] (🔺property) Equipment
+    - [x] (🔺property) StartTime
+    - [x] (🔺property) /ExpectedReturnTime
+    - [x] (🔺property) ActualReturnTime
+    - [x] (🔺property) /RentalDuration
+    - [x] (🔺property) /IsReturnedOnTime
+    - [x] (🔺property) BasePrice
+    - [x] (🔺property) [0..1]Penalty
+---
+- [x] (🟩Interface)IReportService
+- [x] (🟩OBJECT)ReportService
+    - [x] (🔵method) listAvailableEquipment()
+    - [x] (🔵method) listCurrentlyRentedEquipment()
+    - [x] (🔵method) listExpiredRentals()
+    - [x] (🔵method) generateReport()
+- [x] (🟩Interface)IRentalService
+- [x] (🟩OBJECT)RentalService
+    - [x] (🔺description) Reguły naliczania kary i limity użytkowników mają być zapisane w kodzie w sposób czytelny i
+      łatwy do zmiany.
+    - [x] (🔵method) rentEquipment()
+        - [x] (🔺constraint) if currentRentals >= maxRentals --> cannot rent
+        - [x] (🔺constraint) if availability = false --> cannot rent
+    - [x] (🔵method) returnEquipment()
+        - [x] (🔺description) if ActualReturnTime > ExpectedReturnTime → countPenalty
+- [x] (🟩Interface) IEquipmentService
+- [x] (🟩OBJECT) EquipmentService
+    - [x] (🔵method) AddEquipment()
+    - [x] (🔵method) SetEquipmentUnavailable()
+    - [x] (🔵method) listEquipment()
+- [x] (🟩Interface) IUserService
+- [x] (🟩OBJECT) UserService
+    - [x] (🔵method) addUser()
